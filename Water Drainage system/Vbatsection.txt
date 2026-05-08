@@ -1,0 +1,64 @@
+byte pos=0;
+
+String Get_Response(String SearchIT, int response_length)
+{
+  s1=String(GSM_rx_string);
+  pos =s1.indexOf(SearchIT);
+
+    if (pos!= -1)
+      {
+      pos += SearchIT.length();
+      s1=s1.substring(pos,pos+response_length);
+      s1.trim();
+      // Serial.print("Resp =");
+      // Serial.println(s1);
+      //Serial.println("++++++++++++++++++++++++++++++++");
+      return s1;
+      }
+    else 
+      {                     return String("");                    }
+}
+
+void  Get_Vbat(boolean SendByMQTT = false)
+{
+  ATcmd = "AT+CBC";
+  Logit=false;
+  Send_GSM_ATCMD();
+  Logit=true;
+  Vbat= Get_Response("+CBC: ",7);
+  //Serial.println(">>>> Vbat len =");
+  //Serial.println(Vbat.length());
+  if ( SendByMQTT)
+  {
+    payLoadSlave_add=0;
+    //Send_MQTT_Vbat();
+  }
+}
+
+//caller below
+void Start_MQTT()
+{
+  Logit=true;
+  ATcmd = "ATE0";
+  Send_GSM_ATCMD(); 
+  ATcmd = "AT+CPMS=\"ME\",\"ME\",\"ME\"";
+  Send_GSM_ATCMD();
+  ATcmd = "AT+CMGF=1";
+  Send_GSM_ATCMD();
+  ATcmd = "AT+CSCS=\"GSM\"";
+  Send_GSM_ATCMD();
+  ATcmd = "AT+CEREG?";
+  Send_GSM_ATCMD();
+  ATcmd = "AT+CGATT?";
+  Send_GSM_ATCMD();
+  ATcmd = "AT+CGDCONT=1,\"IP\",\"www\"";
+  Send_GSM_ATCMD();
+  ATcmd = "AT+CGPADDR=1";
+  Send_GSM_ATCMD();
+  delay(1000);
+
+  ATcmd = "AT+CMQTTSTART";
+  Send_GSM_ATCMD();
+  Get_MQTT_Start_Response();
+  // process response
+}

@@ -1,0 +1,40 @@
+
+void setup() {
+
+  Serial.begin(9600);
+  analogReference(DEFAULT);   // uses VCC as the input.
+  analogReference(INTERNAL);  // uses 1.1V as the reference.
+  analogReference(EXTERNAL);  // uses AREF pin as the reference (Do not use this if AREF is not connected).
+
+  Serial.print("Setup complete: ");
+  Serial.print("Starting now: ");
+}
+
+
+float getADCvalue()
+{
+  return analogRead(A5);
+}
+
+
+float getVoltage()
+{
+  float adcValue = analogRead(A5);
+  float voltage = adcValue * (4.600 / 1023.000);
+  
+  return voltage;
+}
+
+
+
+
+void loop() {
+  
+  Serial.print("ADC value is: ");
+  Serial.println((int)getADCvalue());
+  
+  Serial.print("Voltage value is: ");
+  Serial.println(getVoltage(),3);
+  
+  delay(1000);
+}

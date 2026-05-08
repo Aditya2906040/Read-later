@@ -1,0 +1,1 @@
+M2M SIM cards: M2M SIM stands for Machine-To-Machine Subscriber Identity Module. Within the Internet of Things, an M2M SIM is the technology that lets ‘things’ communicate with each other. That’s why M2M SIMs are often called IoT SIMs.
